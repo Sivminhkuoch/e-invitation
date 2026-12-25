@@ -5,8 +5,7 @@ import {
   Image as ImageIcon,
   Calendar,
   Gift,
-  Volume2,
-  VolumeX,
+  Pause,
   Play,
   X,
   ChevronLeft,
@@ -27,8 +26,10 @@ const WEDDING = {
   brideKh: "ច័ន្ទ សុខា",
   groomEn: "Dara Sok",
   brideEn: "Sokha Chan",
-  parentsGroom: "លោក សុខ វិបុល និង លោកស្រី ហេង ម៉ាលី",
-  parentsBride: "លោក ច័ន្ទ រតនា និង លោកស្រី គឹម ស្រីមុំ",
+  groomFather: "សុខ វិបុល",
+  groomMother: "ហេង ម៉ាលី",
+  brideFather: "ច័ន្ទ រតនា",
+  brideMother: "គឹម ស្រីមុំ",
   dateIso: "2027-12-27T17:00:00+07:00",
   endDateIso: "2027-12-27T21:30:00+07:00",
   monthKh: "ធ្នូ",
@@ -121,6 +122,47 @@ function buildGoogleCalendarUrl() {
 }
 
 const pad2 = (n) => String(n).padStart(2, "0");
+
+function LotusIcon() {
+  return (
+    <svg width="40" height="26" viewBox="0 0 64 40" fill="none" aria-hidden="true">
+      <path
+        d="M32 4C28 14 28 24 32 32C36 24 36 14 32 4Z"
+        stroke="currentColor"
+        strokeWidth="1.6"
+      />
+      <path
+        d="M32 32C24 26 20 17 18 9C24 13 29 21 32 32Z"
+        stroke="currentColor"
+        strokeWidth="1.6"
+      />
+      <path
+        d="M32 32C40 26 44 17 46 9C40 13 35 21 32 32Z"
+        stroke="currentColor"
+        strokeWidth="1.6"
+      />
+      <path
+        d="M32 33C21 31 13 25 8 18C16 20 25 25 32 33Z"
+        stroke="currentColor"
+        strokeWidth="1.5"
+      />
+      <path
+        d="M32 33C43 31 51 25 56 18C48 20 39 25 32 33Z"
+        stroke="currentColor"
+        strokeWidth="1.5"
+      />
+      <path d="M18 36H46" stroke="currentColor" strokeWidth="1.3" strokeLinecap="round" />
+    </svg>
+  );
+}
+
+function GoldDivider() {
+  return (
+    <div className="gold-divider" aria-hidden="true">
+      <span>✦</span>
+    </div>
+  );
+}
 
 export default function App() {
   const [doorState, setDoorState] = useState("closed"); // closed | opening | opened
@@ -242,16 +284,47 @@ export default function App() {
 
       {/* MAIN INVITATION */}
       <div className={`site-wrap ${doorState === "opened" ? "visible" : ""}`}>
-        <button className="sound-btn" onClick={toggleMusic} aria-label="Toggle Music">
-          {isPlaying ? <Volume2 size={18} /> : <VolumeX size={18} />}
+        <button
+          className="sound-btn"
+          onClick={toggleMusic}
+          aria-label={isPlaying ? "Pause Music" : "Play Music"}
+          title={isPlaying ? "Pause Music" : "Play Music"}
+        >
+          {isPlaying ? <Pause size={15} /> : <Play size={15} />}
+          <span>{isPlaying ? "ផ្អាកតន្ត្រី" : "បើកតន្ត្រី"}</span>
         </button>
 
         <div className="gold-frame" aria-hidden="true" />
 
+        {/* 1. FULL-BLEED HERO BANNER WITH FLOATING CARD */}
+        <section
+          id="sec-home"
+          className="hero-banner"
+          style={{
+            backgroundImage: WEDDING.coverImage ? `url(${WEDDING.coverImage})` : undefined,
+          }}
+        >
+          <div className="hero-card">
+            <div className="lotus-ornament">
+              <LotusIcon />
+            </div>
+            <p className="hero-eyebrow">THE WEDDING CEREMONY</p>
+            <p className="hero-sub">{WEDDING.subTitleKh}</p>
+            <h1 className="hero-names">{WEDDING.groomKh}</h1>
+            <p className="hero-heart">♥</p>
+            <h1 className="hero-names">{WEDDING.brideKh}</h1>
+            <GoldDivider />
+            <p className="hero-meta">{WEDDING.dateFullKh}</p>
+            <p className="hero-meta">វេលាម៉ោង {WEDDING.timeEveningKh}</p>
+            <button className="scroll-hint" onClick={() => scrollTo("sec-invite")}>
+              អូសចុះក្រោម ↓
+            </button>
+          </div>
+        </section>
+
         <main className="content">
-          {/* 1. VIDEO OR HERO IMAGE */}
-          {WEDDING.videoUrl ? (
-            <section id="sec-home" className="section">
+          {WEDDING.videoUrl && (
+            <section className="section">
               <video
                 className="intro-video"
                 src={WEDDING.videoUrl}
@@ -261,38 +334,45 @@ export default function App() {
                 preload="metadata"
               />
             </section>
-          ) : (
-            WEDDING.coverImage && (
-              <section id="sec-home" className="section">
-                <img
-                  className="intro-video hero-photo"
-                  src={WEDDING.coverImage}
-                  alt={`${WEDDING.groomEn} & ${WEDDING.brideEn}`}
-                  onError={(e) => {
-                    e.currentTarget.style.display = "none";
-                  }}
-                />
-              </section>
-            )
           )}
 
-          {/* 2. FORMAL INVITATION CARD */}
-          <section id="sec-invite" className="section card-paper">
+          {/* 2. FORMAL INVITATION ARCH CARD */}
+          <section id="sec-invite" className="section card-arch">
+            <div className="lotus-ornament">
+              <LotusIcon />
+            </div>
             <p className="moul-gold">{WEDDING.titleKh}</p>
-            <div className="parents-grid">
+
+            <div className="parents-block">
+              <p className="parent-row">
+                <span>លោក</span> <strong>{WEDDING.groomFather}</strong>{" "}
+                <span>និងលោកស្រី</span> <strong>{WEDDING.groomMother}</strong>
+              </p>
+              <p className="parents-and">ព្រមទាំង</p>
+              <p className="parent-row">
+                <span>លោក</span> <strong>{WEDDING.brideFather}</strong>{" "}
+                <span>និងលោកស្រី</span> <strong>{WEDDING.brideMother}</strong>
+              </p>
+            </div>
+
+            <p className="invite-heading">
+              មានកិត្តិយស សូមគោរពអញ្ជើញលោក-លោកស្រី
+              <br />
+              ចូលរួមក្នុងពិធីមង្គលការ
+            </p>
+
+            <div className="couple-trio">
               <div>
-                <p>កូនប្រុសនាម</p>
-                <p className="moul-dark">{WEDDING.groomKh}</p>
+                <p className="couple-label">កូនប្រុសនាម</p>
+                <p className="couple-name">{WEDDING.groomKh}</p>
               </div>
+              <span className="couple-join">ជាគូនឹង</span>
               <div>
-                <p>កូនស្រីនាម</p>
-                <p className="moul-dark">{WEDDING.brideKh}</p>
+                <p className="couple-label">កូនស្រីនាម</p>
+                <p className="couple-name">{WEDDING.brideKh}</p>
               </div>
             </div>
-            <p className="parents-line">{WEDDING.parentsGroom}</p>
-            <p className="parents-line">{WEDDING.parentsBride}</p>
 
-            <p className="invite-heading">មានកិត្តិយសសូមគោរពអញ្ជើញ</p>
             <p className="invite-body">
               សម្តេច ឯកឧត្តម លោកជំទាវ លោកឧកញ៉ា អ្នកឧកញ៉ា លោក លោកស្រី អ្នកនាង កញ្ញា
               និងប្រិយមិត្តទាំងអស់ អញ្ជើញចូលរួមជាអធិបតី និងជាភ្ញៀវកិត្តិយស
@@ -326,11 +406,13 @@ export default function App() {
                 {copiedKey === "link" ? "បានចម្លងតំណ!" : "ចែករំលែក"}
               </button>
             </div>
+            <div className="three-stars" aria-hidden="true">✦✦✦</div>
           </section>
 
           {/* 3. THANK YOU SECTION */}
           <section className="section card-paper">
             <h2 className="section-heading">សេចក្តីថ្លែងអំណរគុណ និង សូមអភ័យទោស</h2>
+            <GoldDivider />
             <p className="invite-body">
               យើងខ្ញុំសូមថ្លែងអំណរគុណយ៉ាងជ្រាលជ្រៅចំពោះការអញ្ជើញចូលរួមជាភ្ញៀវកិត្តិយស
               ក្នុងពិធីអាពាហ៍ពិពាហ៍របស់យើងខ្ញុំ និងសូមខន្តីអភ័យទោស
@@ -338,6 +420,9 @@ export default function App() {
             </p>
             <p className="invite-body" style={{ marginTop: 10 }}>
               សូមជូនពរភ្ញៀវកិត្តិយសទាំងអស់មានសុខភាពល្អ និងទទួលបានជោគជ័យគ្រប់ភារកិច្ច។
+            </p>
+            <p className="venue-caption" style={{ marginTop: 14 }}>
+              {WEDDING.groomEn} ♥ {WEDDING.brideEn}
             </p>
           </section>
 
@@ -413,13 +498,13 @@ export default function App() {
           {/* 7. GALLERY + LIGHTBOX */}
           {WEDDING.gallery?.length > 0 && (
             <section id="sec-gallery" className="section card-paper">
-              <div className="section-icon"><ImageIcon size={24} /></div>
-              <h2 className="section-heading">វិចិត្រសាល</h2>
+              <p className="eyebrow">OUR MOMENTS</p>
+              <h2 className="section-heading">កម្រងរូបភាពគូស្នេហ៍</h2>
               <div className="gallery-grid">
                 {WEDDING.gallery.map((src, idx) => (
                   <button
                     key={src}
-                    className={`gallery-tile ${idx === 0 ? "wide" : ""}`}
+                    className="gallery-tile"
                     onClick={() => setLightboxIndex(idx)}
                   >
                     <img
@@ -467,7 +552,8 @@ export default function App() {
 
           {/* 9. COUNTDOWN */}
           <section className="section card-paper">
-            <h2 className="moul-gold">សូមរាប់ថយក្រោយ</h2>
+            <p className="eyebrow">SAVE THE DATE</p>
+            <h2 className="moul-gold">រាប់ថយក្រោយដល់ថ្ងៃពិសេស</h2>
             <p className="venue-caption" style={{ marginBottom: 16 }}>{WEDDING.dateFullKh}</p>
 
             <div className="cd-days">
