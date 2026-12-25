@@ -38,11 +38,12 @@ const WEDDING = {
   dayOfWeekKh: "ថ្ងៃអាទិត្យ",
   timeEveningKh: "០៥:០០ ល្ងាច",
   dateFullKh: "ថ្ងៃអាទិត្យ ទី២៧ ខែធ្នូ ឆ្នាំ២០២៧",
-  venueName: "Diamond Island Convention Center (Koh Pich)",
-  venueTextKh: "សាលសន្និបាតកោះពេជ្រ អគារ G រាជធានីភ្នំពេញ",
-  mapUrl: "https://maps.google.com/?q=Diamond+Island+Convention+Center+Phnom+Penh",
+  venueName: "Bakhlong High School, Krasaop National Park Rd, Khum Pak Khlang",
+  venueTextKh: "វិទ្យាល័យបាក់ខ្លង ឃុំបាក់ខ្លង ខេត្តកោះកុង (HXF2+62C)",
+  mapUrl:
+    "https://www.google.com/maps/search/?api=1&query=HXF2%2B62C%20Bakhlong%20High%20School%2C%20Krasaop%20National%20Park%20Rd%2C%20Khum%20Pak%20Khlang",
   mapEmbedUrl:
-    "https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3909.0139082838576!2d104.93909131480786!3d11.550865091798842!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3109512d66549a6d%3A0x8c2c52b9694f3d16!2sDiamond%20Island%20Convention%20%26%20Exhibition%20Center!5e0!3m2!1sen!2skh!4v1700000000000",
+    "https://maps.google.com/maps?q=HXF2%2B62C%20Bakhlong%20High%20School%2C%20Krasaop%20National%20Park%20Rd%2C%20Khum%20Pak%20Khlang&t=&z=16&ie=UTF8&iwloc=&output=embed",
   musicUrl: "/audio/music.mp3",
   videoUrl: "", // Set to "/video/wedding.mp4" if you add a video in public/video/
   coverImage: "/images/cover.jpg",
