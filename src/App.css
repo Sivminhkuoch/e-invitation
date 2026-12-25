@@ -1,6 +1,6 @@
 :root {
-  --maroon: #4b1218;
-  --maroon-dark: #330a0e;
+  --olive: #3f4d26;
+  --olive-dark: #283316;
   --gold: #b08a46;
   --gold-light: #e5c67a;
   --gold-dark: #85632a;
@@ -15,6 +15,13 @@
   box-sizing: border-box;
   margin: 0;
   padding: 0;
+}
+
+html,
+body,
+#root {
+  width: 100%;
+  min-height: 100%;
 }
 
 body {
@@ -42,8 +49,7 @@ body {
   bottom: 0;
   width: 50%;
   background:
-    radial-gradient(circle at 50% 40%, #6b1d25 0%, var(--maroon) 55%, var(--maroon-dark) 100%);
-  border-color: rgba(229, 198, 122, 0.45);
+    radial-gradient(circle at 50% 40%, #5c6d37 0%, var(--olive) 55%, var(--olive-dark) 100%);
   transition: transform 1.25s cubic-bezier(0.77, 0, 0.175, 1);
   box-shadow: inset 0 0 60px rgba(0, 0, 0, 0.45);
 }
@@ -117,7 +123,7 @@ body {
 
 .guest-ribbon {
   background: #fffdf8;
-  color: var(--maroon);
+  color: var(--olive);
   border: 2px solid var(--gold);
   border-radius: 8px;
   padding: 10px 18px;
@@ -132,18 +138,13 @@ body {
   height: 64px;
   border-radius: 50%;
   border: 2px solid var(--gold-light);
-  background: rgba(255, 255, 255, 0.92);
-  color: var(--maroon);
+  background: rgba(255, 255, 255, 0.94);
+  color: var(--olive);
   display: grid;
   place-items: center;
   margin: 0 auto 10px;
   cursor: pointer;
   animation: pulseRing 2s ease-in-out infinite;
-}
-
-.play-triangle {
-  font-size: 1.25rem;
-  margin-left: 3px;
 }
 
 @keyframes pulseRing {
@@ -158,8 +159,12 @@ body {
 
 /* ============ MAIN SITE & GOLD FRAME ============ */
 .site-wrap {
+  width: 100%;
   min-height: 100vh;
   position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
 }
 
 .gold-frame {
@@ -182,8 +187,8 @@ body {
   height: 40px;
   border-radius: 50%;
   border: 1px solid var(--gold);
-  background: rgba(255, 255, 255, 0.92);
-  font-size: 1rem;
+  background: rgba(255, 255, 255, 0.94);
+  color: var(--olive);
   cursor: pointer;
   display: grid;
   place-items: center;
@@ -191,9 +196,10 @@ body {
 }
 
 .content {
+  width: 100%;
   max-width: 560px;
   margin: 0 auto;
-  padding: 24px 20px 100px;
+  padding: 28px 20px 120px;
 }
 
 .section {
@@ -210,8 +216,9 @@ body {
   width: 100%;
   border-radius: 14px;
   display: block;
-  background: #000;
+  object-fit: cover;
   border: 1px solid var(--border);
+  box-shadow: 0 8px 24px rgba(58, 42, 30, 0.08);
 }
 
 .card-paper {
@@ -238,13 +245,14 @@ body {
 
 .section-heading {
   font-family: "Moul", serif;
-  color: var(--maroon);
+  color: var(--olive);
   font-size: 1.05rem;
   margin-bottom: 14px;
 }
 
 .section-icon {
-  font-size: 1.6rem;
+  color: var(--gold);
+  display: inline-flex;
   margin-bottom: 6px;
 }
 
@@ -264,7 +272,7 @@ body {
 
 .invite-heading {
   font-family: "Moul", serif;
-  color: var(--maroon);
+  color: var(--olive);
   font-size: 0.95rem;
   margin: 20px 0 10px;
 }
@@ -285,7 +293,7 @@ body {
   border-top: 1px solid var(--border);
   border-bottom: 1px solid var(--border);
   font-size: 0.85rem;
-  color: var(--maroon);
+  color: var(--olive);
 }
 
 .date-center {
@@ -321,7 +329,7 @@ body {
   border-radius: 999px;
   border: 1px solid var(--gold);
   background: linear-gradient(135deg, #fbf4e4, #efe0be);
-  color: var(--maroon);
+  color: var(--olive);
   font-family: inherit;
   font-weight: 600;
   font-size: 0.92rem;
@@ -348,9 +356,9 @@ body {
 }
 
 .day-tabs button.active {
-  background: var(--maroon);
+  background: var(--olive);
   color: #fff;
-  border-color: var(--maroon);
+  border-color: var(--olive);
 }
 
 .schedule-date {
@@ -368,9 +376,9 @@ body {
 
 .timeline-row {
   display: grid;
-  grid-template-columns: 34px 18px 1fr;
+  grid-template-columns: 18px 1fr;
   align-items: start;
-  gap: 8px;
+  gap: 12px;
   padding-bottom: 18px;
   position: relative;
 }
@@ -378,7 +386,7 @@ body {
 .timeline-row::before {
   content: "";
   position: absolute;
-  left: 58px;
+  left: 8px;
   top: 14px;
   bottom: 0;
   width: 1.5px;
@@ -389,23 +397,18 @@ body {
   display: none;
 }
 
-.timeline-icon {
-  font-size: 1.2rem;
-  text-align: center;
-}
-
 .timeline-dot {
   width: 10px;
   height: 10px;
   border-radius: 50%;
-  background: var(--maroon);
+  background: var(--olive);
   margin: 6px auto 0;
   position: relative;
   z-index: 1;
 }
 
 .timeline-text strong {
-  color: var(--maroon);
+  color: var(--olive);
   font-size: 0.88rem;
 }
 
@@ -432,7 +435,44 @@ body {
 .dress-item p {
   font-size: 0.88rem;
   font-weight: 600;
-  color: var(--maroon);
+  color: var(--olive);
+}
+
+/* ============ RSVP ============ */
+.rsvp-row {
+  display: flex;
+  gap: 10px;
+  justify-content: center;
+  flex-wrap: wrap;
+}
+
+.rsvp-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 10px 18px;
+  border-radius: 999px;
+  border: 1px solid var(--border);
+  background: var(--ivory);
+  color: var(--text);
+  font-family: inherit;
+  font-size: 0.9rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.rsvp-btn.active {
+  background: var(--olive);
+  color: #fff;
+  border-color: var(--olive);
+}
+
+.rsvp-saved {
+  margin-top: 14px;
+  font-size: 0.88rem;
+  color: var(--gold-dark);
+  font-weight: 500;
 }
 
 /* ============ GALLERY & LIGHTBOX ============ */
@@ -484,32 +524,30 @@ body {
   object-fit: contain;
 }
 
-.lb-close {
+.lb-close,
+.lb-arrow {
   position: absolute;
+  border-radius: 50%;
+  border: none;
+  background: rgba(255, 255, 255, 0.18);
+  color: #fff;
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+}
+
+.lb-close {
   top: 18px;
   right: 18px;
   width: 38px;
   height: 38px;
-  border-radius: 50%;
-  border: none;
-  background: rgba(255, 255, 255, 0.18);
-  color: #fff;
-  font-size: 1.1rem;
-  cursor: pointer;
 }
 
 .lb-arrow {
-  position: absolute;
   top: 50%;
   transform: translateY(-50%);
   width: 42px;
   height: 42px;
-  border-radius: 50%;
-  border: none;
-  background: rgba(255, 255, 255, 0.18);
-  color: #fff;
-  font-size: 1.8rem;
-  cursor: pointer;
 }
 
 .lb-prev { left: 14px; }
@@ -539,7 +577,7 @@ body {
 .cd-days strong {
   display: block;
   font-size: 2.2rem;
-  color: var(--maroon);
+  color: var(--olive);
   line-height: 1.2;
 }
 
@@ -559,7 +597,7 @@ body {
 .cd-row strong {
   display: block;
   font-size: 1.35rem;
-  color: var(--maroon);
+  color: var(--olive);
 }
 
 .cd-days span,
@@ -571,26 +609,32 @@ body {
 /* ============ BOTTOM NAV ============ */
 .bottom-nav {
   position: fixed;
-  bottom: 18px;
+  bottom: 20px;
   left: 50%;
   transform: translateX(-50%);
   z-index: 40;
-  background: rgba(255, 255, 255, 0.92);
+  background: rgba(255, 255, 255, 0.95);
   backdrop-filter: blur(8px);
   border: 1px solid var(--border);
   border-radius: 999px;
-  padding: 6px 14px;
+  padding: 6px 16px;
   display: flex;
-  gap: 12px;
-  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.12);
+  gap: 14px;
+  box-shadow: 0 10px 28px rgba(43, 36, 29, 0.14);
 }
 
 .bottom-nav button {
   background: none;
   border: none;
-  font-size: 1.2rem;
+  color: var(--olive);
   padding: 6px;
+  display: grid;
+  place-items: center;
   cursor: pointer;
+}
+
+.bottom-nav button:hover {
+  color: var(--gold);
 }
 
 /* ============ KHQR MODAL ============ */
@@ -635,4 +679,76 @@ body {
   font-weight: 600;
   font-size: 0.9rem;
   margin-bottom: 16px;
+}
+
+.action-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  justify-content: center;
+  margin-top: 18px;
+}
+
+.gold-pill-btn,
+.outline-pill-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.outline-pill-btn {
+  padding: 10px 22px;
+  border-radius: 999px;
+  border: 1px solid var(--gold);
+  background: transparent;
+  color: var(--olive);
+  font-family: inherit;
+  font-weight: 600;
+  font-size: 0.92rem;
+  cursor: pointer;
+}
+
+.hero-photo {
+  max-height: 440px;
+  object-fit: cover;
+}
+
+.qr-bank {
+  font-size: 0.85rem;
+  color: var(--muted);
+}
+
+.copy-acc-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  background: var(--ivory);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 6px 14px;
+  font-family: inherit;
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: var(--olive);
+  cursor: pointer;
+  margin-bottom: 16px;
+}
+
+
+/* 1. Show full photo cleanly without cutting off heads */
+.hero-photo {
+  width: 100%;
+  height: auto;
+  max-height: none;
+  object-fit: contain;
+  object-position: top center;
+}
+
+/* 2. Make the floating nav slimmer and sit lower so it blocks less */
+.bottom-nav {
+  bottom: 12px;
+  padding: 5px 14px;
+  gap: 10px;
+  background: rgba(255, 255, 255, 0.92);
+  box-shadow: 0 6px 20px rgba(43, 36, 29, 0.14);
 }
